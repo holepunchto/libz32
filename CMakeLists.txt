@@ -14,9 +14,9 @@ add_library_targets(
   HEADERS
     include/z32.h
   FEATURES
-    c_std_99
+    c_std_11
   SOURCES
-    src/z32.c
+    NONE
   LINK
     utf::headers
 )

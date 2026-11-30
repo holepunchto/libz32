@@ -7,30 +7,16 @@
 #include <stdint.h>
 #include <utf.h>
 
-#if defined(_WIN32)
-#if defined(Z32_BUILDING)
-#define Z32_EXPORT __declspec(dllexport)
-#elif defined(Z32_SHARED)
-#define Z32_EXPORT __declspec(dllimport)
-#else
-#define Z32_EXPORT
-#endif
-#elif defined(__GNUC__)
-#define Z32_EXPORT __attribute__((visibility("default")))
-#else
-#define Z32_EXPORT
-#endif
-
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-static const char z32__alphabet[32] = "ybndrfg8ejkmcpqxot1uwisza345h769";
+static const char z32__alphabet[] = "ybndrfg8ejkmcpqxot1uwisza345h769";
 
-static const char z32__inverse_alphabet[256] = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 18, -1, 25, 26, 27, 30, 29, 7, 31, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 24, 1, 12, 3, 8, 5, 6, 28, 21, 9, 10, -1, 11, 2, 16, 13, 14, 4, 22, 17, 19, -1, 20, 15, 0, 23, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
+static const int8_t z32__inverse_alphabet[256] = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 18, -1, 25, 26, 27, 30, 29, 7, 31, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 24, 1, 12, 3, 8, 5, 6, 28, 21, 9, 10, -1, 11, 2, 16, 13, 14, 4, 22, 17, 19, -1, 20, 15, 0, 23, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
 
 static inline int
-z32__encode_utf8(const uint8_t *buffer, size_t buffer_len, utf8_t *string, size_t *string_len) {
+z32_encode_utf8(const uint8_t *buffer, size_t buffer_len, utf8_t *string, size_t *string_len) {
   size_t len = (size_t) ceil((double) buffer_len * 8.0 / 5.0);
 
   if (string == NULL) {
@@ -81,7 +67,7 @@ z32__encode_utf8(const uint8_t *buffer, size_t buffer_len, utf8_t *string, size_
 }
 
 static inline int
-z32__encode_utf16le(const uint8_t *buffer, size_t buffer_len, utf16_t *string, size_t *string_len) {
+z32_encode_utf16le(const uint8_t *buffer, size_t buffer_len, utf16_t *string, size_t *string_len) {
   size_t len = (size_t) ceil((double) buffer_len * 8.0 / 5.0);
 
   if (string == NULL) {
@@ -132,7 +118,7 @@ z32__encode_utf16le(const uint8_t *buffer, size_t buffer_len, utf16_t *string, s
 }
 
 static inline int
-z32__decode_utf8(const utf8_t *string, size_t string_len, uint8_t *buffer, size_t *buffer_len) {
+z32_decode_utf8(const utf8_t *string, size_t string_len, uint8_t *buffer, size_t *buffer_len) {
   size_t len = (size_t) floor((double) string_len * 5.0 / 8.0);
 
   if (buffer == NULL) {
@@ -180,7 +166,7 @@ z32__decode_utf8(const utf8_t *string, size_t string_len, uint8_t *buffer, size_
 }
 
 static inline int
-z32__decode_utf16le(const utf16_t *string, size_t string_len, uint8_t *buffer, size_t *buffer_len) {
+z32_decode_utf16le(const utf16_t *string, size_t string_len, uint8_t *buffer, size_t *buffer_len) {
   size_t len = (size_t) floor((double) string_len * 5.0 / 8.0);
 
   if (buffer == NULL) {
@@ -233,26 +219,6 @@ z32__decode_utf16le(const utf16_t *string, size_t string_len, uint8_t *buffer, s
   }
 
   return 0;
-}
-
-Z32_EXPORT inline int
-z32_encode_utf8(const uint8_t *buffer, size_t buffer_len, utf8_t *string, size_t *string_len) {
-  return z32__encode_utf8(buffer, buffer_len, string, string_len);
-}
-
-Z32_EXPORT inline int
-z32_decode_utf8(const utf8_t *string, size_t string_len, uint8_t *buffer, size_t *buffer_len) {
-  return z32__decode_utf8(string, string_len, buffer, buffer_len);
-}
-
-Z32_EXPORT inline int
-z32_encode_utf16le(const uint8_t *buffer, size_t buffer_len, utf16_t *string, size_t *string_len) {
-  return z32__encode_utf16le(buffer, buffer_len, string, string_len);
-}
-
-Z32_EXPORT inline int
-z32_decode_utf16le(const utf16_t *string, size_t string_len, uint8_t *buffer, size_t *buffer_len) {
-  return z32__decode_utf16le(string, string_len, buffer, buffer_len);
 }
 
 #ifdef __cplusplus

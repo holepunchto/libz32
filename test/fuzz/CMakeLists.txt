@@ -5,5 +5,5 @@ add_fuzz_executables(
   decode/utf16le.c
   PREFIX fuzz_
   LINK
-    z32::static
+    z32::headers
 )
