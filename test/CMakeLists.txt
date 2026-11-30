@@ -20,6 +20,12 @@ if(CMAKE_CXX_COMPILER)
     LINK
       z32::headers
   )
+
+  target_link_options(
+    cxx
+    PRIVATE
+      $<$<CXX_COMPILER_FRONTEND_VARIANT:GNU>:-nostdlib++>
+  )
 endif()
 
 add_subdirectory(fuzz)
